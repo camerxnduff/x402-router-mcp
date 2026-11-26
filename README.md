@@ -17,6 +17,20 @@ Agents don't need to know which x402 API is up. Ask the router.
 - **Status (uptime, crawl freshness, on-chain receipts):** https://router-production-ab89.up.railway.app/status
 - **For LLMs:** https://router-production-ab89.up.railway.app/llms.txt
 
+## One-command setup (hosted MCP, nothing to install)
+
+Register the hosted MCP endpoint `https://router-production-ab89.up.railway.app/mcp` (Streamable HTTP, no auth) with Claude Code, Cursor and Codex in one line:
+```bash
+curl -fsSL https://router-production-ab89.up.railway.app/install.sh | bash
+```
+- Preview first, changing nothing: `curl -fsSL https://router-production-ab89.up.railway.app/install.sh | bash -s -- --dry-run`
+- One client only: `... | bash -s -- --client cursor` (or `claude`, `codex`, `all`)
+- Health check (read-only, never pays): `curl -fsSL https://router-production-ab89.up.railway.app/install.sh | bash -s -- doctor`
+- What each tool can do and cost: `curl -fsSL https://router-production-ab89.up.railway.app/install.sh | bash -s -- capabilities`
+
+The script ([read it first](https://router-production-ab89.up.railway.app/install.sh)) needs no keys, never pays and backs up every config file it changes to `<file>.<timestamp>.bak`. Claude Code is registered with `claude mcp add --transport http --scope user x402-router https://router-production-ab89.up.railway.app/mcp`, Cursor in `~/.cursor/mcp.json`, Codex in `~/.codex/config.toml`.
+The hosted server has 9 tools: 7 free and read-only, plus `route_paid` ($0.01 USDC) and `check_endpoint_paid` ($0.002 USDC), which only settle when your x402 client signs a payment. Machine-readable: [/capabilities](https://router-production-ab89.up.railway.app/capabilities), [/doctor](https://router-production-ab89.up.railway.app/doctor).
+
 ## Quick start (MCP, 30 seconds)
 
 The server is **read-only**: it holds no keys and never pays. It exposes four tools:
@@ -122,6 +136,7 @@ Without a key, the paid tools return the price and the x402 payment requirements
 
 ## Trust and transparency
 - **Public status page:** [/status](https://router-production-ab89.up.railway.app/status) ([JSON](https://router-production-ab89.up.railway.app/status.json)) shows uptime, the last successful crawl, LIVE counts and every settled payment with a block-explorer link. Numbers come from the router's own counters and settle log; nothing is estimated.
+- **Evidence report:** [/evidence/report](https://router-production-ab89.up.railway.app/evidence/report?format=html) ([Markdown](https://router-production-ab89.up.railway.app/evidence/report?format=md) · [JSON](https://router-production-ab89.up.railway.app/evidence/report)) collects reliability, change-feed, freshness and on-chain figures in one file. Every block carries an evidence record (`record_id`, `observed_at`, `confidence`, `coverage`, `sample_scope`, `unknowns`, `source`), and the `unknowns` list says what is not verified. Add `?url=<endpoint>` for one endpoint or `&download=1` to save it.
 - **Machine-readable discovery:** [/.well-known/x402](https://router-production-ab89.up.railway.app/.well-known/x402), [/.well-known/ard.json](https://router-production-ab89.up.railway.app/.well-known/ard.json), [/.well-known/agent-card.json](https://router-production-ab89.up.railway.app/.well-known/agent-card.json), [/openapi.json](https://router-production-ab89.up.railway.app/openapi.json), [/llms.txt](https://router-production-ab89.up.railway.app/llms.txt).
 - **This MCP server is read-only by default:** no keys, no payments. The optional paid tools only pay when you set your own wallet key, and each call is capped by `X402_MAX_PAYMENT_USD`.
 
