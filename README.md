@@ -31,6 +31,8 @@ curl -fsSL https://router-production-ab89.up.railway.app/install.sh | bash
 The script ([read it first](https://router-production-ab89.up.railway.app/install.sh)) needs no keys, never pays and backs up every config file it changes to `<file>.<timestamp>.bak`. Claude Code is registered with `claude mcp add --transport http --scope user x402-router https://router-production-ab89.up.railway.app/mcp`, Cursor in `~/.cursor/mcp.json`, Codex in `~/.codex/config.toml`.
 The hosted server has 9 tools: 7 free and read-only, plus `route_paid` ($0.01 USDC) and `check_endpoint_paid` ($0.002 USDC), which only settle when your x402 client signs a payment. Machine-readable: [/capabilities](https://router-production-ab89.up.railway.app/capabilities), [/doctor](https://router-production-ab89.up.railway.app/doctor).
 
+Listed on [x402-list](https://x402-list.com/services/x402-router) (14/14 compliance checks, grade A).
+
 ## Quick start (MCP, 30 seconds)
 
 The server is **read-only**: it holds no keys and never pays. It exposes four tools:
