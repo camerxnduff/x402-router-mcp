@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Docker build](https://github.com/camerxnduff/x402-router-mcp/actions/workflows/docker.yml/badge.svg)](https://github.com/camerxnduff/x402-router-mcp/actions/workflows/docker.yml)
 
-**24,800+ LIVE x402 pay-per-call endpoints across 3,800+ services, probed every 3 hours and scored 0-100 for reliability.**
+**79,700+ live-verified x402 pay-per-call endpoints across 7,200+ hosts, probed continuously and scored 0-100 for reliability.**
 Agents don't need to know which x402 API is up. Ask the router.
 
 **Keywords:** x402, MCP, MCP server, AI agents, agent payments, pay-per-call APIs, USDC, Base, Solana, x402 discovery, x402 router, x402 registry, HTTP 402.
@@ -29,7 +29,7 @@ curl -fsSL https://router-production-ab89.up.railway.app/install.sh | bash
 - What each tool can do and cost: `curl -fsSL https://router-production-ab89.up.railway.app/install.sh | bash -s -- capabilities`
 
 The script ([read it first](https://router-production-ab89.up.railway.app/install.sh)) needs no keys, never pays and backs up every config file it changes to `<file>.<timestamp>.bak`. Claude Code is registered with `claude mcp add --transport http --scope user x402-router https://router-production-ab89.up.railway.app/mcp`, Cursor in `~/.cursor/mcp.json`, Codex in `~/.codex/config.toml`.
-The hosted server has 9 tools: 7 free and read-only, plus `route_paid` ($0.01 USDC) and `check_endpoint_paid` ($0.002 USDC), which only settle when your x402 client signs a payment. Machine-readable: [/capabilities](https://router-production-ab89.up.railway.app/capabilities), [/doctor](https://router-production-ab89.up.railway.app/doctor).
+The hosted server has 11 tools: 9 free and read-only, plus `route_paid` ($0.01 USDC) and `check_endpoint_paid` ($0.002 USDC), which only settle when your x402 client signs a payment. Machine-readable: [/capabilities](https://router-production-ab89.up.railway.app/capabilities), [/doctor](https://router-production-ab89.up.railway.app/doctor).
 
 Listed on [x402-list](https://x402-list.com/services/x402-router) (14/14 compliance checks, grade A).
 
