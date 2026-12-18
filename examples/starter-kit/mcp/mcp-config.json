@@ -1,0 +1,37 @@
+{
+  "_comment": "X402 Router remote MCP server (Streamable HTTP, stateless JSON-RPC 2.0, no auth). Copy ONLY the block for your client into that client's config file. Free tools are read-only; paid tools (route_paid 0.01 USDC, check_endpoint_paid 0.002 USDC) use the x402 MCP payment flow.",
+  "cursor": {
+    "_file": "~/.cursor/mcp.json (or <project>/.cursor/mcp.json)",
+    "mcpServers": {
+      "x402-router": {
+        "url": "https://router-production-ab89.up.railway.app/mcp"
+      }
+    }
+  },
+  "windsurf": {
+    "_file": "~/.codeium/windsurf/mcp_config.json (Cascade also accepts \"url\" instead of \"serverUrl\")",
+    "mcpServers": {
+      "x402-router": {
+        "serverUrl": "https://router-production-ab89.up.railway.app/mcp"
+      }
+    }
+  },
+  "claude_desktop": {
+    "_file": "~/Library/Application Support/Claude/claude_desktop_config.json (macOS) or %APPDATA%\\Claude\\claude_desktop_config.json (Windows). claude_desktop_config.json only loads local stdio servers, so mcp-remote bridges it to the remote Streamable HTTP endpoint (needs Node 18+). Alternative with no config file: Claude Desktop > Settings > Connectors > Add custom connector > paste the /mcp URL.",
+    "mcpServers": {
+      "x402-router": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "mcp-remote",
+          "https://router-production-ab89.up.railway.app/mcp",
+          "--transport",
+          "http-only"
+        ]
+      }
+    }
+  },
+  "claude_code": {
+    "_command": "claude mcp add --transport http x402-router https://router-production-ab89.up.railway.app/mcp"
+  }
+}

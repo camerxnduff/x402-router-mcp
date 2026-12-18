@@ -106,6 +106,15 @@ When the trial is used up, the 402 keeps the standard x402 fields and `PAYMENT-R
 - [/live](https://router-production-ab89.up.railway.app/live) ([JSON](https://router-production-ab89.up.railway.app/live.json)): uptime, endpoints checked, success rates, free-trial and paid call counts. Aggregate numbers only, no wallet data.
 - [/reliability](https://router-production-ab89.up.railway.app/reliability?q=weather&limit=25): the most reliable LIVE endpoints for a query, with `reliability_pct`; `/reliability?url=<endpoint>` for one endpoint.
 
+## Starter Kit (Copy-Paste Examples)
+
+Copy, paste, run: [**`examples/starter-kit/`**](examples/starter-kit). It has a 30-second quickstart plus working TypeScript, Python and Solana USDC examples and MCP configs for Cursor, Windsurf, Claude Desktop and Claude Code.
+
+- **79,700+ verified live x402 endpoints** across **7,200+ hosts**, paid in **Base and Solana USDC** (plus more EVM chains)
+- **`POST /route/paid`: $0.01 USDC**, **`GET /check/paid`: $0.002 USDC**, **`GET /preflight`: free**
+- **3 free trial calls per day** on `/route/paid` with `X-402-Trial: <your wallet address>`
+- The examples default to free `/search`, `/preflight` and trial calls; they only pay when you set `PAY=1`.
+
 ## Why
 Thousands of x402 endpoints exist, and many are dead, misconfigured or slow. The router probes every one, checks that its 402 body is valid (version, scheme, network, payTo, asset, amount), and ranks by uptime and latency, so an agent gets a working endpoint with a known price.
 
