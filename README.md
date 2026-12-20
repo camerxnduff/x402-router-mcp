@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Docker build](https://github.com/camerxnduff/x402-router-mcp/actions/workflows/docker.yml/badge.svg)](https://github.com/camerxnduff/x402-router-mcp/actions/workflows/docker.yml)
 
-**79,700+ live-verified x402 pay-per-call endpoints across 7,200+ hosts, probed continuously and scored 0-100 for reliability.**
+**60,000+ live-verified x402 pay-per-call endpoints across 7,200+ hosts, probed continuously and scored 0-100 for reliability.**
 Agents don't need to know which x402 API is up. Ask the router.
 
 **Keywords:** x402, MCP, MCP server, AI agents, agent payments, pay-per-call APIs, USDC, Base, Solana, x402 discovery, x402 router, x402 registry, HTTP 402.
@@ -32,6 +32,26 @@ The script ([read it first](https://router-production-ab89.up.railway.app/instal
 The hosted server has 11 tools: 9 free and read-only, plus `route_paid` ($0.01 USDC) and `check_endpoint_paid` ($0.002 USDC), which only settle when your x402 client signs a payment. Machine-readable: [/capabilities](https://router-production-ab89.up.railway.app/capabilities), [/doctor](https://router-production-ab89.up.railway.app/doctor).
 
 Listed on [x402-list](https://x402-list.com/services/x402-router) (14/14 compliance checks, grade A).
+
+## One-line stdio setup (npx)
+
+For stdio-only MCP hosts, or anywhere you would rather launch a local command than configure a remote URL, run the published bridge [`x402-mcp-router`](https://www.npmjs.com/package/x402-mcp-router). It forwards JSON-RPC to the hosted endpoint `https://router-production-ab89.up.railway.app/mcp`, holds no wallet or keys, and needs Node.js 18+.
+
+```bash
+npx -y x402-mcp-router
+```
+
+Claude Desktop, Cursor or Windsurf:
+```json
+{ "mcpServers": { "x402-router": { "command": "npx", "args": ["-y", "x402-mcp-router"] } } }
+```
+
+Claude Code:
+```bash
+claude mcp add x402-router -- npx -y x402-mcp-router
+```
+
+Hosts that support remote MCP directly can keep using the hosted HTTP endpoint `https://router-production-ab89.up.railway.app/mcp` (see above).
 
 ## Quick start (MCP, 30 seconds)
 
@@ -110,7 +130,7 @@ When the trial is used up, the 402 keeps the standard x402 fields and `PAYMENT-R
 
 Copy, paste, run: [**`examples/starter-kit/`**](examples/starter-kit). It has a 30-second quickstart plus working TypeScript, Python and Solana USDC examples and MCP configs for Cursor, Windsurf, Claude Desktop and Claude Code.
 
-- **79,700+ verified live x402 endpoints** across **7,200+ hosts**, paid in **Base and Solana USDC** (plus more EVM chains)
+- **60,000+ verified live x402 endpoints** across **7,200+ hosts**, paid in **Base and Solana USDC** (plus more EVM chains)
 - **`POST /route/paid`: $0.01 USDC**, **`GET /check/paid`: $0.002 USDC**, **`GET /preflight`: free**
 - **3 free trial calls per day** on `/route/paid` with `X-402-Trial: <your wallet address>`
 - The examples default to free `/search`, `/preflight` and trial calls; they only pay when you set `PAY=1`.

@@ -33,5 +33,47 @@
   },
   "claude_code": {
     "_command": "claude mcp add --transport http x402-router https://router-production-ab89.up.railway.app/mcp"
+  },
+  "stdio_npx": {
+    "_comment": "Optional stdio setup using the published x402-mcp-router bridge (Node.js 18+). It forwards to the hosted https://router-production-ab89.up.railway.app/mcp endpoint and holds no keys. Use the remote HTTP blocks above instead if your host supports remote MCP.",
+    "cursor": {
+      "_file": "~/.cursor/mcp.json (or <project>/.cursor/mcp.json)",
+      "mcpServers": {
+        "x402-router": {
+          "command": "npx",
+          "args": [
+            "-y",
+            "x402-mcp-router"
+          ]
+        }
+      }
+    },
+    "windsurf": {
+      "_file": "~/.codeium/windsurf/mcp_config.json",
+      "mcpServers": {
+        "x402-router": {
+          "command": "npx",
+          "args": [
+            "-y",
+            "x402-mcp-router"
+          ]
+        }
+      }
+    },
+    "claude_desktop": {
+      "_file": "~/Library/Application Support/Claude/claude_desktop_config.json (macOS) or %APPDATA%\\Claude\\claude_desktop_config.json (Windows)",
+      "mcpServers": {
+        "x402-router": {
+          "command": "npx",
+          "args": [
+            "-y",
+            "x402-mcp-router"
+          ]
+        }
+      }
+    },
+    "claude_code": {
+      "_command": "claude mcp add x402-router -- npx -y x402-mcp-router"
+    }
   }
 }

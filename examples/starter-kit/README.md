@@ -4,7 +4,7 @@ Find a working x402 API for a task, check it before you pay, then call it. Copy,
 
 **X402 Router**: https://router-production-ab89.up.railway.app
 
-- **79,700+ verified live x402 endpoints** across **7,200+ hosts** (checked 18 Dec 2026)
+- **60,000+ verified live x402 endpoints** across **7,200+ hosts** (checked 20 Dec 2026)
 - Pay the router in **USDC on Base and Solana, plus 7 more EVM chains** (Polygon, Arbitrum, Avalanche, Sei, X Layer, Monad, World Chain)
 - \`POST /route/paid\`: **$0.01 USDC**. Full ranked list with a live-checked best pick and fallbacks
 - \`GET /check/paid?url=\`: **$0.002 USDC**. Live-checks one endpoint right now
@@ -79,6 +79,15 @@ Claude Desktop (\`claude_desktop_config.json\`; it loads local servers only, so 
 
 Claude Code: \`claude mcp add --transport http x402-router https://router-production-ab89.up.railway.app/mcp\`
 
+#### stdio alternative: \`npx -y x402-mcp-router\`
+
+For stdio-only hosts, launch the published bridge [\`x402-mcp-router\`](https://www.npmjs.com/package/x402-mcp-router) (Node.js 18+). It forwards to the same hosted \`/mcp\` endpoint and holds no keys. The same block works in Cursor (\`~/.cursor/mcp.json\`), Windsurf (\`~/.codeium/windsurf/mcp_config.json\`) and Claude Desktop (\`claude_desktop_config.json\`):
+\`\`\`json
+{ "mcpServers": { "x402-router": { "command": "npx", "args": ["-y", "x402-mcp-router"] } } }
+\`\`\`
+
+Claude Code (stdio): \`claude mcp add x402-router -- npx -y x402-mcp-router\`
+
 Free MCP tools include \`search_x402_endpoints\`, \`route_x402_request\`, \`preflight_x402_endpoint\`, \`compare_x402_endpoints\` and \`search_x402_catalog\`. The paid tools \`route_paid\` (0.01 USDC) and \`check_endpoint_paid\` (0.002 USDC) return the payment requirements in the tool result; the client signs and retries with the payment in \`params._meta["x402/payment"]\`.
 
 ## Paying /route/paid (x402 v2)
@@ -120,4 +129,4 @@ All optional: \`q\` (keywords), \`chain\` (e.g. \`Base\`, \`Solana\`, \`eip155:8
 | \`typescript/route-and-pay.ts\` | Free \`/search\` + \`/preflight\`, \`X-402-Trial\` trial, paid \`/route/paid\` on Base USDC |
 | \`python/route_agent.py\` | Same flow with httpx, plus an x402 payment hook |
 | \`solana/solana-route.ts\` | Paying \`/route/paid\` with Solana USDC, pinned to the router's Solana terms |
-| \`mcp/mcp-config.json\` | Remote MCP configs for Cursor, Windsurf and Claude Desktop |
+| \`mcp/mcp-config.json\` | Remote MCP configs for Cursor, Windsurf and Claude Desktop, plus the \`npx -y x402-mcp-router\` stdio configs |
