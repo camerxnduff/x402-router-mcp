@@ -7,6 +7,8 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Docker build](https://github.com/camerxnduff/x402-router-mcp/actions/workflows/docker.yml/badge.svg)](https://github.com/camerxnduff/x402-router-mcp/actions/workflows/docker.yml)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-camerxnduff-x402-router-mcp-f76c7ec2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-camerxnduff-x402-router-mcp-f76c7ec2)
+
 **60,000+ live-verified x402 pay-per-call endpoints across 7,200+ hosts, probed continuously and scored 0-100 for reliability.**
 
 **Provider badges.** x402 API providers whose endpoints pass our live HTTP 402 and reliability checks can embed the Verified Live pill, or the Meta-style inline name tick right beside their API name. Both are free and link to the provider's public status page:

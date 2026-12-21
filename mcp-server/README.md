@@ -1,4 +1,6 @@
 # x402 Router MCP server
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-camerxnduff-x402-router-mcp-f76c7ec2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-camerxnduff-x402-router-mcp-f76c7ec2)
+
 Tools: search_x402_endpoints, route_x402_request, get_registry_stats, get_paid_route_requirements.
 Read-only, no keys, never pays. Install: `pip install -r requirements.txt`
 - stdio: `python server.py`
