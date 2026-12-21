@@ -3,7 +3,7 @@
   "name": "io.github.camerxnduff/x402-router",
   "title": "x402 Router",
   "description": "Search 60,000+ live-verified x402 endpoints across 7,200+ hosts and route to the best. Base/Solana.",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "repository": {
     "url": "https://github.com/camerxnduff/x402-router-mcp",
     "source": "github"
@@ -16,6 +16,15 @@
     }
   ],
   "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "x402-mcp-router",
+      "version": "0.1.2",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      }
+    },
     {
       "registryType": "oci",
       "identifier": "ghcr.io/camerxnduff/x402-router-mcp:0.1.0",
