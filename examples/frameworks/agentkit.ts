@@ -17,7 +17,7 @@ const agentKit = await AgentKit.from({ walletProvider, actionProviders: [x402Act
 // Direct call, no LLM: the provider reads the 402, signs 0.01 USDC on Base and retries.
 const provider = x402ActionProvider();
 console.log(await provider.makeHttpRequestWithX402(walletProvider, {
-  url: "https://router-production-ab89.up.railway.app/route/paid", method: "POST",
+  url: "https://x402route.com/route/paid", method: "POST",
   headers: { "content-type": "application/json" }, body: { q: "weather", chain: "Base" },
 } as any));
 // With an LLM: pass agentKit to a framework extension, e.g. getLangChainTools(agentKit) from @coinbase/agentkit-langchain.

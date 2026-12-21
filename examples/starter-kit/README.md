@@ -2,7 +2,7 @@
 
 Find a working x402 API for a task, check it before you pay, then call it. Copy, paste, run.
 
-**X402 Router**: https://router-production-ab89.up.railway.app
+**X402 Router**: https://x402route.com
 
 - **60,000+ verified live x402 endpoints** across **7,200+ hosts** (checked 20 Dec 2026)
 - Pay the router in **USDC on Base and Solana, plus 7 more EVM chains** (Polygon, Arbitrum, Avalanche, Sei, X Layer, Monad, World Chain)
@@ -23,7 +23,7 @@ An x402 endpoint answers with HTTP 402 and its payment terms. Nothing tells the 
 
 ### curl (free)
 \`\`\`sh
-R=https://router-production-ab89.up.railway.app
+R=https://x402route.com
 
 # 1. Find LIVE x402 endpoints for a task
 curl -s "$R/search?q=weather&chain=Base&limit=5"
@@ -58,26 +58,26 @@ PAY=1 SOLANA_PRIVATE_KEY=<base58 secret key> npx tsx ../solana/solana-route.ts "
 \`\`\`
 
 ### MCP (Claude Desktop, Cursor, Windsurf)
-Remote Streamable HTTP server, no install, no auth: \`https://router-production-ab89.up.railway.app/mcp\`
+Remote Streamable HTTP server, no install, no auth: \`https://x402route.com/mcp\`
 
 Ready-made configs are in [\`mcp/mcp-config.json\`](mcp/mcp-config.json). Copy only the block for your client.
 
 Cursor (\`~/.cursor/mcp.json\`):
 \`\`\`json
-{ "mcpServers": { "x402-router": { "url": "https://router-production-ab89.up.railway.app/mcp" } } }
+{ "mcpServers": { "x402-router": { "url": "https://x402route.com/mcp" } } }
 \`\`\`
 
 Windsurf (\`~/.codeium/windsurf/mcp_config.json\`):
 \`\`\`json
-{ "mcpServers": { "x402-router": { "serverUrl": "https://router-production-ab89.up.railway.app/mcp" } } }
+{ "mcpServers": { "x402-router": { "serverUrl": "https://x402route.com/mcp" } } }
 \`\`\`
 
 Claude Desktop (\`claude_desktop_config.json\`; it loads local servers only, so \`mcp-remote\` bridges to the remote endpoint and needs Node 18+). Or skip the file: Settings, Connectors, Add custom connector, paste the \`/mcp\` URL.
 \`\`\`json
-{ "mcpServers": { "x402-router": { "command": "npx", "args": ["-y", "mcp-remote", "https://router-production-ab89.up.railway.app/mcp", "--transport", "http-only"] } } }
+{ "mcpServers": { "x402-router": { "command": "npx", "args": ["-y", "mcp-remote", "https://x402route.com/mcp", "--transport", "http-only"] } } }
 \`\`\`
 
-Claude Code: \`claude mcp add --transport http x402-router https://router-production-ab89.up.railway.app/mcp\`
+Claude Code: \`claude mcp add --transport http x402-router https://x402route.com/mcp\`
 
 #### stdio alternative: \`npx -y x402-mcp-router\`
 
@@ -104,7 +104,7 @@ Free MCP tools include \`search_x402_endpoints\`, \`route_x402_request\`, \`pref
 
 Payments are gasless signatures: the wallet needs USDC on the chosen network, not ETH or SOL. On Solana the facilitator's fee payer covers the network fee.
 
-Full walkthrough: [\`/pay/first\`](https://router-production-ab89.up.railway.app/pay/first). API reference: [\`/openapi.json\`](https://router-production-ab89.up.railway.app/openapi.json).
+Full walkthrough: [\`/pay/first\`](https://x402route.com/pay/first). API reference: [\`/openapi.json\`](https://x402route.com/openapi.json).
 
 ## Filters for /search, /route and /route/paid
 
@@ -120,7 +120,7 @@ All optional: \`q\` (keywords), \`chain\` (e.g. \`Base\`, \`Solana\`, \`eip155:8
 
 - Never send a private key or seed phrase to any endpoint. Keys stay in your local environment.
 - The examples never pay unless you set \`PAY=1\`.
-- Pay only the receivers listed in the 402 or at [\`/.well-known/x402\`](https://router-production-ab89.up.railway.app/.well-known/x402).
+- Pay only the receivers listed in the 402 or at [\`/.well-known/x402\`](https://x402route.com/.well-known/x402).
 
 ## Files
 

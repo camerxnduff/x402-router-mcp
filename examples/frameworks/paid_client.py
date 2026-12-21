@@ -8,7 +8,7 @@ from x402.http.clients import x402HttpxClient
 from x402.mechanisms.evm import EthAccountSigner
 from x402.mechanisms.evm.exact.register import register_exact_evm_client
 
-ROUTER = os.environ.get("X402_ROUTER_URL", "https://router-production-ab89.up.railway.app")
+ROUTER = os.environ.get("X402_ROUTER_URL", "https://x402route.com")
 
 async def route_paid(q: str = "", chain: str = "Base", max_price: float | None = None, category: str | None = None) -> dict:
     """Best live x402 endpoint for a task + the full ranked list (up to 25). Costs 0.01 USDC."""

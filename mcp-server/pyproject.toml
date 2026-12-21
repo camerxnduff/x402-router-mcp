@@ -17,8 +17,8 @@ pay = ["x402[httpx,evm]>=2.20", "eth-account>=0.13"]
 
 [project.urls]
 Homepage = "https://github.com/camerxnduff/x402-router-mcp"
-Router = "https://router-production-ab89.up.railway.app"
-Dashboard = "https://router-production-ab89.up.railway.app/dashboard"
+Router = "https://x402route.com"
+Dashboard = "https://x402route.com/dashboard"
 
 [project.scripts]
 x402-router-mcp = "server:main"

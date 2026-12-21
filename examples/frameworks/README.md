@@ -1,7 +1,7 @@
 # Framework examples for X402 Router
 
 Copy-paste clients for the router's paid route (`POST /route/paid`, 0.01 USDC on Base via x402 v2). Each guide is also on the web at
-https://router-production-ab89.up.railway.app/integrations.
+https://x402route.com/integrations.
 
 | File | Stack | Notes |
 |---|---|---|

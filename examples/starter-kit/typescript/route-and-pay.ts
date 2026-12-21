@@ -18,7 +18,7 @@ import { x402Client, wrapFetchWithPayment, x402HTTPClient } from "@x402/fetch";
 import { registerExactEvmScheme } from "@x402/evm/exact/client";
 import { privateKeyToAccount } from "viem/accounts";
 
-const ROUTER = (process.env.X402_ROUTER_URL ?? "https://router-production-ab89.up.railway.app").replace(/\/$/, "");
+const ROUTER = (process.env.X402_ROUTER_URL ?? "https://x402route.com").replace(/\/$/, "");
 
 type SearchResult = {
   name?: string; url: string; method?: string; price_usdc?: number; reliability_pct?: number;

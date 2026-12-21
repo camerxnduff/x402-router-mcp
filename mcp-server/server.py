@@ -7,7 +7,7 @@ Run: python server.py            (stdio)
 import os, sys, httpx
 from mcp.server.fastmcp import FastMCP
 
-ROUTER = os.environ.get("X402_ROUTER_URL", "https://router-production-ab89.up.railway.app")
+ROUTER = os.environ.get("X402_ROUTER_URL", "https://x402route.com")
 DASH = os.environ.get("X402_DASHBOARD_URL", ROUTER)  # dashboard API is served by the router since Oct 2026
 mcp = FastMCP("x402-router")
 _c = httpx.Client(timeout=30, headers={"user-agent": "x402-router-mcp/0.2"})

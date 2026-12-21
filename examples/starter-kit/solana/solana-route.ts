@@ -23,7 +23,7 @@ import { registerExactSvmScheme } from "@x402/svm/exact/client";
 import { createKeyPairSignerFromBytes } from "@solana/kit";
 import { base58 } from "@scure/base";
 
-const ROUTER = (process.env.X402_ROUTER_URL ?? "https://router-production-ab89.up.railway.app").replace(/\/$/, "");
+const ROUTER = (process.env.X402_ROUTER_URL ?? "https://x402route.com").replace(/\/$/, "");
 const SOLANA_MAINNET = "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp";
 const SOLANA_USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
 const ROUTER_SOLANA_PAY_TO = "7F9nMqE3Bipa7RAgYykxWETRCrixWJLyDHKbZNdv9XEK";

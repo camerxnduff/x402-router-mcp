@@ -23,7 +23,7 @@ from typing import Any
 
 import httpx
 
-ROUTER = os.environ.get("X402_ROUTER_URL", "https://router-production-ab89.up.railway.app").rstrip("/")
+ROUTER = os.environ.get("X402_ROUTER_URL", "https://x402route.com").rstrip("/")
 TIMEOUT = 30.0
 
 

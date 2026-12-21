@@ -4,7 +4,7 @@
     "_file": "~/.cursor/mcp.json (or <project>/.cursor/mcp.json)",
     "mcpServers": {
       "x402-router": {
-        "url": "https://router-production-ab89.up.railway.app/mcp"
+        "url": "https://x402route.com/mcp"
       }
     }
   },
@@ -12,7 +12,7 @@
     "_file": "~/.codeium/windsurf/mcp_config.json (Cascade also accepts \"url\" instead of \"serverUrl\")",
     "mcpServers": {
       "x402-router": {
-        "serverUrl": "https://router-production-ab89.up.railway.app/mcp"
+        "serverUrl": "https://x402route.com/mcp"
       }
     }
   },
@@ -24,7 +24,7 @@
         "args": [
           "-y",
           "mcp-remote",
-          "https://router-production-ab89.up.railway.app/mcp",
+          "https://x402route.com/mcp",
           "--transport",
           "http-only"
         ]
@@ -32,10 +32,10 @@
     }
   },
   "claude_code": {
-    "_command": "claude mcp add --transport http x402-router https://router-production-ab89.up.railway.app/mcp"
+    "_command": "claude mcp add --transport http x402-router https://x402route.com/mcp"
   },
   "stdio_npx": {
-    "_comment": "Optional stdio setup using the published x402-mcp-router bridge (Node.js 18+). It forwards to the hosted https://router-production-ab89.up.railway.app/mcp endpoint and holds no keys. Use the remote HTTP blocks above instead if your host supports remote MCP.",
+    "_comment": "Optional stdio setup using the published x402-mcp-router bridge (Node.js 18+). It forwards to the hosted https://x402route.com/mcp endpoint and holds no keys. Use the remote HTTP blocks above instead if your host supports remote MCP.",
     "cursor": {
       "_file": "~/.cursor/mcp.json (or <project>/.cursor/mcp.json)",
       "mcpServers": {

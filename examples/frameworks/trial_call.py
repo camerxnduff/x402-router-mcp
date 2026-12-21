@@ -3,7 +3,7 @@
 # Falls back to telling you the price when the trial is used up (then use paid_client.py).
 import os, httpx
 
-ROUTER = os.environ.get("X402_ROUTER_URL", "https://router-production-ab89.up.railway.app")
+ROUTER = os.environ.get("X402_ROUTER_URL", "https://x402route.com")
 WALLET = os.environ["WALLET"]   # your EVM 0x... or Solana address (only used as the trial key; nothing is signed)
 
 def route_trial(q, chain=None, max_price=None, category=None):

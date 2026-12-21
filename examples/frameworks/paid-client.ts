@@ -5,7 +5,7 @@ import { x402Client, wrapFetchWithPayment } from "@x402/fetch";
 import { registerExactEvmScheme } from "@x402/evm/exact/client";
 import { privateKeyToAccount } from "viem/accounts";
 
-const ROUTER = process.env.X402_ROUTER_URL ?? "https://router-production-ab89.up.railway.app";
+const ROUTER = process.env.X402_ROUTER_URL ?? "https://x402route.com";
 const client = new x402Client();
 registerExactEvmScheme(client, { signer: privateKeyToAccount(process.env.EVM_PRIVATE_KEY as `0x${string}`) });
 const pay = wrapFetchWithPayment(fetch, client);   // gets the 402, signs the USDC authorization, retries
