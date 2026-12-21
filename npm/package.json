@@ -1,0 +1,46 @@
+{
+  "name": "x402-mcp-router",
+  "mcpName": "io.github.camerxnduff/x402-router",
+  "version": "0.1.2",
+  "description": "npx stdio MCP bridge to the x402 Router remote MCP server: search 60,000+ live-verified x402 endpoints across 7,200+ hosts. Base & Solana USDC.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "x402",
+    "x402-router",
+    "stdio",
+    "bridge",
+    "ai-agents",
+    "usdc",
+    "solana",
+    "base",
+    "claude",
+    "cursor",
+    "windsurf"
+  ],
+  "license": "MIT",
+  "author": "Cameron Duff",
+  "homepage": "https://x402route.com/integrations/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/camerxnduff/x402-router-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/camerxnduff/x402-router-mcp/issues"
+  },
+  "type": "module",
+  "bin": {
+    "x402-mcp-router": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node test/stdio.test.mjs"
+  }
+}
