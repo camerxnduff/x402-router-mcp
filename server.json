@@ -1,25 +1,19 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.camerxnduff/x402-router",
-  "title": "x402 Router",
-  "description": "Search 60,000+ live-verified x402 endpoints across 7,200+ hosts and route to the best. Base/Solana.",
-  "version": "0.1.6",
+  "description": "x402route.com MCP: 60,000+ live-verified x402 endpoints, 7,200+ hosts, free preflight check.",
+  "title": "x402 Router (x402route.com)",
   "repository": {
     "url": "https://github.com/camerxnduff/x402-router-mcp",
     "source": "github"
   },
+  "version": "0.1.7",
   "websiteUrl": "https://x402route.com/integrations/mcp",
-  "remotes": [
-    {
-      "type": "streamable-http",
-      "url": "https://x402route.com/mcp"
-    }
-  ],
   "packages": [
     {
       "registryType": "npm",
       "identifier": "x402-mcp-router",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
@@ -31,6 +25,12 @@
       "transport": {
         "type": "stdio"
       }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://x402route.com/mcp"
     }
   ]
 }

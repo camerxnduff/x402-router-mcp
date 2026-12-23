@@ -123,7 +123,7 @@ Paid tools only settle when your own x402 client signs a payment. Machine-readab
 
 ## Pay safely: read `charged` before retrying
 
-When a submitted payment is not accepted, the router answers with `payment_diagnostic.charged`. Today that value is `false` (nothing was charged). The three-state version below, which adds `"unknown"`, is coming in an upcoming update:
+When a submitted payment is not accepted, the router answers with `payment_diagnostic.charged`. The three-state value is live on https://x402route.com:
 
 | `charged` | Meaning | What to do |
 |---|---|---|
@@ -131,9 +131,9 @@ When a submitted payment is not accepted, the router answers with `payment_diagn
 | `"unknown"` | The outcome is in doubt; the payment may or may not have gone through | **Do not retry or pay again automatically.** Reconcile on-chain first and ask the user |
 | `true` | A payment settled | Treat it as paid and do not pay again |
 
-### Optional helper: `x402-mcp-router/safe-payer` (upcoming in `x402-mcp-router@0.1.3`; current latest: `0.1.2`)
+### Optional helper: `x402-mcp-router/safe-payer` (included in `x402-mcp-router@0.1.3` and later)
 
-This helper is **not on npm yet**. It will ship with the upcoming `x402-mcp-router@0.1.3` release; the current latest on npm is `0.1.2`, which does not include `safe-payer`. The example below will work once `0.1.3` is published.
+This helper ships with `x402-mcp-router@0.1.3`, which is live on npm (`npx -y x402-mcp-router@latest`). It is not loaded by the stdio bridge; import it only if you want it.
 
 A zero-dependency client for paying `/route/paid` and `/check/paid` and then calling the recommended endpoint with up to 4 fallbacks. It checks spend caps, offers, recipients, validity windows and redirects **before** anything is signed, never holds a private key (your own signer callback signs), and honours the three-state `charged`.
 
@@ -161,11 +161,14 @@ try {
 
 Dry run (reports price and network, never signs): `new SafePayer({ ..., dryRun: true })`.
 
+## Leaderboard
+
+- **[`/leaderboard`](https://x402route.com/leaderboard)**: live on https://x402route.com. A public ranking of providers by live status, trust, partners and networks.
+
 ## Coming in an upcoming update (not live yet)
 
-These features are built and QA-checked but are **not live** on https://x402route.com yet. They will be announced here when deployed:
+This feature is built and QA-checked but is **not enabled** on https://x402route.com yet. It will be announced here when enabled:
 
-- **`/leaderboard`**: a public ranking of providers by live status, trust, partners and networks.
 - **Optional signed `/preflight` receipts**: Ed25519-signed receipts on free `/preflight` answers, off by default, verifiable offline against `/.well-known/jwks.json` once enabled. A receipt attests what the router had stored at signing time, not a live probe.
 
 ## Other ways to run it
