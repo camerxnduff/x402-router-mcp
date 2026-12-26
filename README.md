@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-camerxnduff-x402-router-mcp-f76c7ec2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-camerxnduff-x402-router-mcp-f76c7ec2)
 
-**x402 Router at [https://x402route.com](https://x402route.com) indexes 60,000+ live-verified x402 pay-per-call endpoints across 7,200+ hosts.** x402route.com is growing to be the gold standard for x402 routers: every endpoint is probed, its HTTP 402 response is checked, and each one gets a reliability score, so your agent can find a working paid API, check it before paying, and route to the best match with fallbacks.
+**x402 Router at [https://x402route.com](https://x402route.com) indexes 80,000+ live-verified x402 pay-per-call endpoints across 7,300+ hosts.** x402route.com is growing to be the gold standard for x402 routers: every endpoint is probed, its HTTP 402 response is checked, and each one gets a reliability score, so your agent can find a working paid API, check it before paying, and route to the best match with fallbacks.
 
 > [!IMPORTANT]
 > **Make sure you have the right project.**
